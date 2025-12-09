@@ -24,11 +24,11 @@ class ProductServiceProvider extends ServiceProvider
         $this->loadFactoriesFrom(__DIR__.'/database/factories');
         if ($this->app->runningInConsole()) {
             $this->publishes([
-                __DIR__.'/../config/config.php' => config_path('product.php'),
+                __DIR__.'/config/config.php' => config_path('product.php'),
             ], 'config');
 
             $this->publishes([
-                __DIR__.'/../database/migrations' => database_path('migrations'),
+                __DIR__.'/database/migrations' => database_path('migrations'),
             ], ['migrations', 'product-variation-migrations']);
 
             $this->publishes([
